@@ -1,0 +1,6 @@
+/* Bolder top clock and current temperature. Original weight is 200. */
+#app .hero-clock-digits,
+#app .hero-clock-colon,
+#app .hero-temp {
+  font-weight: 400;
+}
