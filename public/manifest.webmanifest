@@ -2,7 +2,6 @@
   "name": "Glance",
   "short_name": "Glance",
   "description": "Ambient personal wall dashboard",
-  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "landscape",

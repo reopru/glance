@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { orderByHomeCity } from './utils/home';
 import type {
   CarouselScheduleStep,
   CityConfig,
@@ -859,7 +860,13 @@ function DashboardShell(props: DashboardShellProps) {
     };
   }, []);
 
-  var cities = data && data.config ? data.config.cities : EMPTY_CITIES;
+  var configCities = data && data.config ? data.config.cities : EMPTY_CITIES;
+  var cities = useMemo(
+    function () {
+      return orderByHomeCity(configCities);
+    },
+    [configCities]
+  );
   var fxPairs =
     data && data.config && data.config.world && data.config.world.fxPairs
       ? data.config.world.fxPairs

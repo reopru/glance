@@ -309,3 +309,10 @@
   margin-top: 0;
   margin-bottom: 8px;
 }
+
+/* iPad in full-screen mode is under 750px high: the top buttons sit lower there */
+@media (max-height: 750px) {
+  #app .hero-badges {
+    top: 72px;
+  }
+}
