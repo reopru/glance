@@ -86,16 +86,16 @@ export function PasscodeGate(props: PasscodeGateProps) {
           return;
         }
         var msg =
-          res.body && res.body.error
-            ? String(res.body.error)
-            : res.status === 429
-              ? 'Too many attempts. Try again later.'
-              : 'Incorrect PIN';
+          res.status === 429
+            ? 'Твърде много опити. Изчакайте 5 минути.'
+            : res.status === 401
+              ? 'Грешен PIN'
+              : 'Грешка в сървъра';
         triggerShake(msg);
       })
       .catch(function () {
         setIsSubmitting(false);
-        triggerShake('Connection error — try again');
+        triggerShake('Няма връзка. Опитайте пак.');
       });
   }
 
@@ -193,7 +193,7 @@ export function PasscodeGate(props: PasscodeGateProps) {
 
         {props.misconfigured ? (
           <div class="pin-misconfig">
-            <p class="pin-sub">Passcode not configured</p>
+            <p class="pin-sub">PIN кодът не е настроен</p>
             <p class="pin-misconfig-hint">
               Set <code>GLANCE_PASSCODE</code> (4-digit PIN) and <code>GLANCE_SESSION_SECRET</code> (random, 32+ characters) in Vercel Project Settings → Environment Variables and redeploy.
             </p>
@@ -201,7 +201,7 @@ export function PasscodeGate(props: PasscodeGateProps) {
         ) : (
           <div class="pin-pad-stage">
             <div class="pin-sub">
-              {isSubmitting ? 'Verifying…' : 'Enter 4-digit PIN'}
+              {isSubmitting ? 'Проверка…' : 'Въведете 4-цифрен PIN'}
             </div>
 
             <div
@@ -254,7 +254,7 @@ export function PasscodeGate(props: PasscodeGateProps) {
                   onClick={handleClear}
                   aria-label="Clear PIN"
                 >
-                  Clear
+                  Изчисти
                 </button>
                 <button
                   type="button"

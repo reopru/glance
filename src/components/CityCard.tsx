@@ -69,10 +69,10 @@ export function CityCard(props: CityCardProps) {
   var regionAbbr = formatRegionAbbr(city.region);
   var dayDiff = clock.daySerial - props.homeDaySerial;
   var dayBadge =
-    dayDiff > 0 ? '+' + String(dayDiff) + 'd' : dayDiff < 0 ? String(dayDiff) + 'd' : '';
+    dayDiff > 0 ? '+' + String(dayDiff) + 'д' : dayDiff < 0 ? String(dayDiff) + 'д' : '';
 
   var offsetLabel = props.isHome
-    ? 'HOME'
+    ? 'ДОМ'
     : weather
       ? formatHourOffset(weather.utcOffsetSeconds, props.homeOffsetSeconds)
       : '';
@@ -146,7 +146,7 @@ export function CityCard(props: CityCardProps) {
                 <span class="city-card-temp">{formatTemp(weather.tempC, units)}</span>
               </div>
               <div class="city-card-hl">
-                H {formatTemp(weather.highC, units)} · L {formatTemp(weather.lowC, units)}
+                Макс {formatTemp(weather.highC, units)} · Мин {formatTemp(weather.lowC, units)}
               </div>
             </div>
           ) : (
@@ -158,15 +158,15 @@ export function CityCard(props: CityCardProps) {
       {weather ? (
         <div class="city-card-footer">
           <div class="city-stat">
-            <span class="city-stat-label">Feels</span>
+            <span class="city-stat-label">Усещ.</span>
             <span class="city-stat-value">{formatTemp(weather.feelsLikeC, units)}</span>
           </div>
           <div class="city-stat">
-            <span class="city-stat-label">Wind</span>
+            <span class="city-stat-label">Вятър</span>
             <span class="city-stat-value">{formatWind(weather.windKmh, units)}</span>
           </div>
           <div class="city-stat">
-            <span class="city-stat-label">Humid</span>
+            <span class="city-stat-label">Влажн.</span>
             <span class="city-stat-value">{weather.humidity}%</span>
           </div>
           <div class="city-stat">

@@ -70,7 +70,7 @@ export function InsightsBand(props: InsightsBandProps) {
     <section class="insights-band" aria-label="5-day forecast and air conditions">
       <div class="insights-card insights-forecast">
         <div class="insights-header">
-          <span class="insights-title">5-Day Forecast</span>
+          <span class="insights-title">Прогноза за 5 дни</span>
           {weekOutlook ? <span class="insights-sub">{weekOutlook}</span> : null}
         </div>
 
@@ -96,8 +96,8 @@ export function InsightsBand(props: InsightsBandProps) {
               } else if (day.precipSumMm >= 0.5) {
                 precipAmt =
                   day.precipSumMm >= 10
-                    ? String(Math.round(day.precipSumMm)) + 'mm'
-                    : day.precipSumMm.toFixed(1) + 'mm';
+                    ? String(Math.round(day.precipSumMm)) + 'мм'
+                    : day.precipSumMm.toFixed(1) + 'мм';
               }
             }
             var showProb =
@@ -137,7 +137,7 @@ export function InsightsBand(props: InsightsBandProps) {
 
       <div class="insights-card insights-atmosphere">
         <div class="insights-header">
-          <span class="insights-title">Air &amp; Conditions</span>
+          <span class="insights-title">Въздух и условия</span>
           {conditionsSummary ? (
             <span class="insights-sub">{conditionsSummary}</span>
           ) : null}
@@ -145,7 +145,7 @@ export function InsightsBand(props: InsightsBandProps) {
 
         <div class="atmos-metrics">
           <div class="atmos-metric-box">
-            <div class="atmos-metric-label">Air Quality</div>
+            <div class="atmos-metric-label">Качество на въздуха</div>
             {aqiVal !== null && aqiDesc ? (
               <div class="atmos-metric-value-row">
                 <span
@@ -157,7 +157,7 @@ export function InsightsBand(props: InsightsBandProps) {
               </div>
             ) : (
               <div class="atmos-metric-value-row">
-                <span class="atmos-metric-tag">Unavailable</span>
+                <span class="atmos-metric-tag">Няма данни</span>
               </div>
             )}
           </div>
@@ -190,7 +190,7 @@ export function InsightsBand(props: InsightsBandProps) {
           <div class="daylight-row">
             <div class="daylight-item">
               <span class="daylight-item-label">
-                {showUV ? 'UV Index' : 'Dew Point'}
+                {showUV ? 'UV индекс' : 'Точка на роса'}
               </span>
               {showUV ? (
                 uvVal !== null && uvDesc ? (
@@ -219,7 +219,7 @@ export function InsightsBand(props: InsightsBandProps) {
               )}
             </div>
             <div class="daylight-item">
-              <span class="daylight-item-label">Wind</span>
+              <span class="daylight-item-label">Вятър</span>
               <span class="daylight-item-value">
                 {formatWind(weather.windKmh, props.units)}
               </span>
@@ -229,7 +229,7 @@ export function InsightsBand(props: InsightsBandProps) {
                 todayStat ? 'daylight-item' : 'daylight-item daylight-item-right'
               }
             >
-              <span class="daylight-item-label">Humidity</span>
+              <span class="daylight-item-label">Влажност</span>
               <span class="daylight-item-value">
                 {String(weather.humidity) + '%'}
               </span>

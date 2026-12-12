@@ -399,7 +399,7 @@ export function App() {
         if (cancelled) return;
         clearCachedDashboardData();
         setIsMisconfigured(false);
-        setAuthInitError('Unable to verify session — enter PIN to retry');
+        setAuthInitError('Въведете PIN, за да опитате пак');
         setAuthState('locked');
       });
 
@@ -1416,8 +1416,8 @@ function DashboardShell(props: DashboardShellProps) {
                 <div class="boot-title">Glance</div>
                 <div class="boot-sub">
                   {loadError
-                    ? 'Waiting for connection (' + loadError + ')…'
-                    : 'Loading atmospheric data…'}
+                    ? 'Изчакване на връзка (' + loadError + ')…'
+                    : 'Зареждане на данни…'}
                 </div>
               </div>
             )}

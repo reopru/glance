@@ -1,46 +1,12 @@
 import type { TimeFormat } from '../types';
 
-export const WEEKDAYS_LONG = [
-  'Sunday',
-  'Monday',
-  'Tuesday',
-  'Wednesday',
-  'Thursday',
-  'Friday',
-  'Saturday',
-];
+export const WEEKDAYS_LONG = ['Неделя', 'Понеделник', 'Вторник', 'Сряда', 'Четвъртък', 'Петък', 'Събота'];
 
-export const WEEKDAYS_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+export const WEEKDAYS_SHORT = ['Нд', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
 
-export const MONTHS_LONG = [
-  'January',
-  'February',
-  'March',
-  'April',
-  'May',
-  'June',
-  'July',
-  'August',
-  'September',
-  'October',
-  'November',
-  'December',
-];
+export const MONTHS_LONG = ['януари', 'февруари', 'март', 'април', 'май', 'юни', 'юли', 'август', 'септември', 'октомври', 'ноември', 'декември'];
 
-export const MONTHS_SHORT = [
-  'Jan',
-  'Feb',
-  'Mar',
-  'Apr',
-  'May',
-  'Jun',
-  'Jul',
-  'Aug',
-  'Sep',
-  'Oct',
-  'Nov',
-  'Dec',
-];
+export const MONTHS_SHORT = ['яну', 'фев', 'мар', 'апр', 'май', 'юни', 'юли', 'авг', 'сеп', 'окт', 'ное', 'дек'];
 
 export interface CityClockInfo {
   hoursDisplay: string;
@@ -129,9 +95,9 @@ export function getCityClock(
     minute: minute,
     minutesSinceMidnight: hour24 * 60 + minute + second / 60,
     longDate:
-      WEEKDAYS_LONG[weekday] + ', ' + MONTHS_LONG[month] + ' ' + String(day),
+      WEEKDAYS_LONG[weekday] + ', ' + String(day) + ' ' + MONTHS_LONG[month],
     shortDate:
-      WEEKDAYS_SHORT[weekday] + ', ' + MONTHS_SHORT[month] + ' ' + String(day),
+      WEEKDAYS_SHORT[weekday] + ', ' + String(day) + ' ' + MONTHS_SHORT[month],
     daySerial: daySerial,
   };
 }
@@ -142,9 +108,9 @@ export function formatHourOffset(
 ): string {
   var diffHours = Math.round((cityOffsetSeconds - homeOffsetSeconds) / 3600);
   if (diffHours === 0) {
-    return 'SAME';
+    return '0 ч';
   }
-  return (diffHours > 0 ? '+' : '') + String(diffHours) + 'h';
+  return (diffHours > 0 ? '+' : '') + String(diffHours) + ' ч';
 }
 
 export function parseMinutesFromHHMM(hhmm: string, fallback: number): number {
@@ -201,7 +167,7 @@ export function isNightQuietHours(
 
 export function formatWeekdayFromISO(isoDate: string, isFirstDay: boolean): string {
   if (isFirstDay) {
-    return 'Today';
+    return 'Днес';
   }
   var parts = isoDate.split('-');
   if (parts.length !== 3) {

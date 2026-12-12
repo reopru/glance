@@ -18,8 +18,8 @@ interface AmbientScreenProps {
 function formatUntil(minutes: number): string {
   var h = Math.floor(minutes / 60);
   var m = minutes % 60;
-  if (h === 0) return String(m) + 'm';
-  return String(h) + 'h ' + (m < 10 ? '0' : '') + String(m) + 'm';
+  if (h === 0) return String(m) + ' мин';
+  return String(h) + ' ч ' + String(m) + ' мин';
 }
 
 // A few pixels of drift per minute so the static night layout doesn't sit on
@@ -221,16 +221,16 @@ export function AmbientScreen(props: AmbientScreenProps) {
               <span class="ambient-sunrise-dot" aria-hidden="true" />
               <div>
                 <div class="ambient-sunrise-time">
-                  Sunrise {formatClockHHMM(w.sunrise, props.timeFormat)}
+                  Изгрев {formatClockHHMM(w.sunrise, props.timeFormat)}
                 </div>
-                <div class="ambient-sunrise-in">in {formatUntil(untilSunrise)}</div>
+                <div class="ambient-sunrise-in">след {formatUntil(untilSunrise)}</div>
               </div>
             </div>
           ) : null}
 
         </div>
       </div>
-      <div class="ambient-hint">Tap to show dashboards</div>
+      <div class="ambient-hint">Докоснете за прогнозата</div>
     </div>
   );
 }
