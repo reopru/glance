@@ -1,7 +1,7 @@
 {
   "units": "C",
   "timeFormat": "24h",
-  "nightMode": { "enabled": true, "startHour": 23, "endHour": 7, "dimOpacity": 0.55 },
+  "nightMode": { "enabled": true, "startHour": 23, "endHour": 5, "dimOpacity": 0.55 },
   "ambient": { "enabled": true, "resumeAfterSeconds": 60 },
   "refresh": { "pollMinutes": 10, "dailyReloadHour": 3 },
   "slides": {
@@ -17,8 +17,8 @@
     "intervalSeconds": 30,
     "manualPauseSeconds": 60,
     "schedule": [
-      { "slide": "weather", "seconds": 30 },
-      { "slide": "news", "seconds": 30 }
+      { "slide": "weather", "seconds": 60 },
+      { "slide": "news", "seconds": 15 }
     ]
   },
   "cities": [

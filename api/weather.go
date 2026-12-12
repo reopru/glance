@@ -40,6 +40,7 @@ type HourlyForecast struct {
 	WeatherCode int     `json:"weatherCode"`
 	PrecipProb  int     `json:"precipProb"`
 	IsDay       bool    `json:"isDay"`
+	GustKmh     float64 `json:"gustKmh"`
 }
 
 type DailyForecast struct {
@@ -53,6 +54,9 @@ type DailyForecast struct {
 }
 
 type CityWeather struct {
+	// Pollen in grains/m3, only in Europe and only in season
+	Pollen map[string]float64 `json:"pollen,omitempty"`
+
 	CityID              string           `json:"cityId"`
 	UTCOffsetSeconds    int              `json:"utcOffsetSeconds"`
 	TempC               float64          `json:"tempC"`
@@ -119,6 +123,7 @@ type omHourly struct {
 	WeatherCode              []int     `json:"weather_code"`
 	PrecipitationProbability []int     `json:"precipitation_probability"`
 	IsDay                    []int     `json:"is_day"`
+	WindGusts10m             []float64 `json:"wind_gusts_10m"`
 }
 
 type omDaily struct {
@@ -252,7 +257,30 @@ func fetchAllWeather(cities []config.CityConfig) ([]CityWeather, error) {
 		wg         sync.WaitGroup
 	)
 
-	wg.Add(2)
+	wg.Add(3)
+	var pollenList []omPollenLocation
+
+	// Pollen is a separate best-effort request, so a failure never affects AQI
+	go func() {
+		defer wg.Done()
+		params := url.Values{}
+		params.Set("latitude", latCSV)
+		params.Set("longitude", lonCSV)
+		params.Set("timezone", "auto")
+		params.Set("current", "alder_pollen,birch_pollen,grass_pollen,mugwort_pollen,olive_pollen,ragweed_pollen")
+
+		body, err := weatherHTTPGet(openMeteoAirURL + "?" + params.Encode())
+		if err != nil {
+			log.Printf("[weather/pollen] open-meteo fetch failed: %v", err)
+			return
+		}
+		decoded, err := decodeOpenMeteoSlice[omPollenLocation](body)
+		if err != nil {
+			log.Printf("[weather/pollen] open-meteo decode failed: %v", err)
+			return
+		}
+		pollenList = decoded
+	}()
 
 	// 1. Forecast + yesterday comparison (past_days=1) + 15-min rain nowcast + 5-day daily
 	go func() {
@@ -263,7 +291,7 @@ func fetchAllWeather(cities []config.CityConfig) ([]CityWeather, error) {
 		params.Set("timezone", "auto")
 		params.Set("current", "temperature_2m,apparent_temperature,dew_point_2m,relative_humidity_2m,weather_code,wind_speed_10m,visibility,is_day,cloud_cover")
 		params.Set("minutely_15", "precipitation")
-		params.Set("hourly", "temperature_2m,weather_code,precipitation_probability,is_day")
+		params.Set("hourly", "temperature_2m,weather_code,precipitation_probability,is_day,wind_gusts_10m")
 		params.Set("daily", "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,sunshine_duration,uv_index_max,sunrise,sunset")
 		params.Set("past_days", "1")
 		params.Set("forecast_days", "5")
@@ -320,8 +348,26 @@ func fetchAllWeather(cities []config.CityConfig) ([]CityWeather, error) {
 			air = &airList[i]
 		}
 		result[i] = mapLocationWeather(cities[i].ID, loc, air)
+		if i < len(pollenList) {
+			result[i].Pollen = pollenValues(pollenList[i])
+		}
 	}
 	return result, nil
+}
+
+type omPollenLocation struct {
+	Current map[string]interface{} `json:"current"`
+}
+
+func pollenValues(loc omPollenLocation) map[string]float64 {
+	out := map[string]float64{}
+	for key, value := range loc.Current {
+		number, ok := value.(float64)
+		if ok && strings.HasSuffix(key, "_pollen") {
+			out[strings.TrimSuffix(key, "_pollen")] = number
+		}
+	}
+	return out
 }
 
 func weatherHTTPGet(reqURL string) ([]byte, error) {
@@ -593,12 +639,18 @@ func extractNextHours(currentISO string, hourly omHourly, limit int) []HourlyFor
 			isDay = hourly.IsDay[i] == 1
 		}
 
+		var gust float64
+		if i < len(hourly.WindGusts10m) {
+			gust = hourly.WindGusts10m[i]
+		}
+
 		out = append(out, HourlyForecast{
 			Time:        hourly.Time[i],
 			TempC:       tempC,
 			WeatherCode: code,
 			PrecipProb:  precip,
 			IsDay:       isDay,
+			GustKmh:     gust,
 		})
 	}
 	return out

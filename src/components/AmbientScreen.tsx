@@ -1,12 +1,15 @@
+import { formatOfficial, useOfficialAlerts } from '../utils/official';
 import { useEffect, useRef } from 'preact/hooks';
 import type { CityWeather, TempUnit, TimeFormat } from '../types';
 import type { CityClockInfo } from '../utils/time';
 import { formatClockHHMM, parseMinutesFromHHMM } from '../utils/time';
 import { describeWMO, formatTemp } from '../utils/weather';
 import { WeatherIcon } from './WeatherIcon';
+import { formatTomorrow, getHazards } from '../utils/local';
 
 interface AmbientScreenProps {
   clock: CityClockInfo;
+  cityId: string;
   cityName: string;
   weather: CityWeather | undefined;
   units: TempUnit;
@@ -169,6 +172,9 @@ export function AmbientScreen(props: AmbientScreenProps) {
   var weekday = dateParts.length > 1 ? dateParts[0] : '';
   var dateRest = dateParts.length > 1 ? dateParts.slice(1).join(', ') : clock.longDate;
 
+  var hazards = getHazards(w);
+  var official = useOfficialAlerts(props.cityId);
+
   var drift = DRIFT[clock.minute % DRIFT.length];
 
   function wake(e: Event) {
@@ -213,6 +219,25 @@ export function AmbientScreen(props: AmbientScreenProps) {
                 <WeatherIcon kind={desc.kind} isDay={w.isDay} size={52} />
               </div>
               <div class="ambient-cond">{desc.label}</div>
+            </div>
+          ) : null}
+
+          {w ? <div class="ambient-extra">{formatTomorrow(w, props.units)}</div> : null}
+          {official.length ? (
+            <div class={'ambient-extra official-pill official-' + official[0].level}>
+              {formatOfficial(official)}
+              <span class="official-source">MeteoAlarm</span>
+            </div>
+          ) : null}
+          {hazards.length ? (
+            <div class="ambient-extra ambient-alert">
+              {hazards[0].long}
+              {hazards.length > 1
+                ? '. Също: ' +
+                  hazards.slice(1).map(function (hazard) {
+                    return hazard.short.toLowerCase();
+                  }).join(', ')
+                : ''}
             </div>
           ) : null}
 

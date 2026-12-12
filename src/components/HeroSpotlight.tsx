@@ -1,3 +1,4 @@
+import { formatOfficial, useOfficialAlerts } from '../utils/official';
 import type { ComponentChildren } from 'preact';
 import type {
   CityConfig,
@@ -18,6 +19,7 @@ import {
   formatTemp,
   formatTempDeltaYesterday,
 } from '../utils/weather';
+import { formatNameDay, formatNextDayOff, formatTomorrow, getHazards } from '../utils/local';
 import { WeatherIcon } from './WeatherIcon';
 
 interface HeroSpotlightProps {
@@ -222,12 +224,17 @@ export function HeroSpotlight(props: HeroSpotlightProps) {
     ? buildHourlyRibbonItems(hourly, weather.sunrise, weather.sunset, clock)
     : [];
 
-  var rainHeadsUp = getRainHeadsUp(weather, timeFormat);
-  var aqiVal = weather && typeof weather.usAqi === 'number' ? weather.usAqi : null;
-  var aqiHeadsUp =
-    aqiVal !== null && aqiVal >= 101
-      ? 'AQI ' + String(aqiVal) + ' · ' + describeAQI(aqiVal).label
-      : null;
+  // Forecast warnings as badges; full text while there is room for it
+  var hazards = getHazards(weather);
+  var badges = hazards.map(function (hazard) {
+    return hazards.length > 3 ? hazard.short : hazard.long;
+  });
+  var rainNotice = getRainHeadsUp(weather, timeFormat);
+  if (rainNotice && rainNotice.indexOf('буря') === -1) badges.push(rainNotice);
+  var official = useOfficialAlerts(city.id);
+  var nextDayOff = formatNextDayOff(clock.daySerial);
+  var nameDay = formatNameDay(clock.daySerial);
+  var tomorrow = clock.hour24 >= 18 ? formatTomorrow(weather, units) : null;
 
   var deltaText = weather
     ? formatTempDeltaYesterday(weather.tempDeltaYesterdayC, units)
@@ -238,6 +245,26 @@ export function HeroSpotlight(props: HeroSpotlightProps) {
       <div class="hero-top">
         {props.controls ? (
           <div class="hero-top-center">{props.controls}</div>
+        ) : null}
+        <div class="hero-topright">
+          {tomorrow ? <div class="hero-tomorrow">{tomorrow}</div> : null}
+          {official.length ? (
+            <div class={'official-pill official-' + official[0].level}>
+              {formatOfficial(official)}
+              <span class="official-source">MeteoAlarm</span>
+            </div>
+          ) : null}
+        </div>
+        {badges.length ? (
+          <div class="hero-badges">
+            {badges.map(function (text) {
+              return (
+                <span key={text} class="headsup-pill headsup-aqi">
+                  {text}
+                </span>
+              );
+            })}
+          </div>
         ) : null}
 
         <div class="hero-left">
@@ -250,12 +277,6 @@ export function HeroSpotlight(props: HeroSpotlightProps) {
               {city.name}
               {city.region ? ', ' + city.region : ''}
             </span>
-            {rainHeadsUp ? (
-              <span class="headsup-pill headsup-rain">{rainHeadsUp}</span>
-            ) : null}
-            {aqiHeadsUp ? (
-              <span class="headsup-pill headsup-aqi">{aqiHeadsUp}</span>
-            ) : null}
           </div>
 
           <div class="hero-clock-row">
@@ -266,6 +287,10 @@ export function HeroSpotlight(props: HeroSpotlightProps) {
           </div>
 
           <div class="hero-date">{clock.longDate}</div>
+          <div class="hero-local">
+            <div>{nextDayOff}</div>
+            {nameDay ? <div>{nameDay}</div> : null}
+          </div>
         </div>
 
         <div class="hero-right">

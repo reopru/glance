@@ -39,3 +39,183 @@
   color: var(--text-primary);
   background-color: #121e36;
 }
+
+/* Under the date: next non-working day and name day */
+#app .hero-local {
+  font-size: 14px;
+  line-height: 18px;
+  white-space: nowrap;
+  color: var(--text-secondary);
+  text-shadow: var(--hero-sub-shadow);
+}
+
+/* Make room for the two lines above */
+#app .weather-slide .hero-date {
+  margin-top: 2px;
+}
+
+/* Tomorrow's forecast, above the big temperature, from 18:00 */
+#app .hero-tomorrow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: 17px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--text-secondary);
+  text-shadow: var(--hero-sub-shadow);
+}
+
+/* Ice or wind badge on the city cards */
+#app .badge-alert {
+  color: #fef3c7;
+  background-color: rgba(245, 158, 11, 0.34);
+  margin-right: 6px;
+}
+
+#app .theme-day .badge-alert {
+  color: #92400e;
+  background-color: rgba(255, 255, 255, 0.8);
+}
+
+/* Bulgarian city cards: warnings or the next hours instead of time and date */
+#app .city-card-local {
+  flex: 1;
+  min-width: 0;
+  margin-right: 8px;
+}
+
+#app .city-alerts {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+#app .city-alerts .badge-alert {
+  margin: 0 4px 4px 0;
+}
+
+#app .city-hours {
+  display: flex;
+}
+
+#app .city-hour {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 33%;
+}
+
+#app .city-hour-label {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+#app .city-hour-temp {
+  font-size: 15px;
+}
+
+/* Night clock: tomorrow and warnings */
+#app .ambient-extra {
+  margin-top: 14px;
+  max-width: 270px;
+  font-size: 18px;
+  color: rgba(226, 236, 252, 0.8);
+}
+
+#app .ambient-alert {
+  color: #fcd34d;
+}
+
+/* Never let the warning run under the top buttons */
+#app .hero-location-row .headsup-pill {
+  max-width: 232px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* Long air quality wording must not run into the card title */
+#app .insights-atmosphere .insights-sub {
+  margin-left: 8px;
+  font-size: 11px;
+}
+
+/* Top right, above the big temperature: tomorrow and the official warning */
+#app .hero-topright {
+  position: absolute;
+  top: -10px;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+#app .hero-topright .hero-tomorrow {
+  position: static;
+  margin-bottom: 3px;
+}
+
+/* Forecast warnings between the clock and the temperature, under the buttons */
+#app .hero-badges {
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  width: 250px;
+  margin-left: -125px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: flex-start;
+  pointer-events: none;
+}
+
+#app .hero-badges .headsup-pill {
+  margin: 0 3px 6px 3px;
+  white-space: nowrap;
+}
+
+#app .official-pill {
+  display: inline-block;
+  padding: 3px 11px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+#app .official-source {
+  margin-left: 8px;
+  font-size: 10px;
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+#app .official-yellow {
+  color: #1f2937;
+  background-color: #fde047;
+}
+
+#app .official-orange {
+  color: #1f2937;
+  background-color: #fb923c;
+}
+
+#app .official-red {
+  color: #ffffff;
+  background-color: #dc2626;
+}
+
+#app .city-alerts .badge {
+  margin: 0 4px 4px 0;
+}
+
+/* Night clock: the warning may take two lines, with the source below */
+#app .ambient-screen .official-pill {
+  border-radius: 10px;
+  line-height: 1.3;
+}
+
+#app .ambient-screen .official-source {
+  display: block;
+  margin-left: 0;
+}

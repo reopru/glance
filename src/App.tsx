@@ -1212,8 +1212,10 @@ function DashboardShell(props: DashboardShellProps) {
     [topThemeColor]
   );
 
+  // Tapping the selected card again returns to the home city
   function handleSelectCity(cityId: string) {
-    setSelectedCityId(cityId);
+    var isSelected = Boolean(activeCity && activeCity.id === cityId);
+    setSelectedCityId(isSelected && cities.length ? cities[0].id : cityId);
   }
 
   function handleToggleAnim() {
@@ -1348,8 +1350,9 @@ function DashboardShell(props: DashboardShellProps) {
   var isLightRail = (activeSlide === 0 || activeSlide === NEWS_SLIDE) && themeMode === 'day';
   var isMultiCityGrid = cities.length > 4;
   var cityRows: CityConfig[][] = [];
-  for (var cr = 0; cr < cities.length; cr += 4) {
-    cityRows.push(cities.slice(cr, cr + 4));
+  var cardCities = cities.length > 1 ? cities.slice(1) : cities;
+  for (var cr = 0; cr < cardCities.length; cr += 4) {
+    cityRows.push(cardCities.slice(cr, cr + 4));
   }
 
   return (
@@ -1458,7 +1461,7 @@ function DashboardShell(props: DashboardShellProps) {
                               homeWeather ? homeWeather.utcOffsetSeconds : 0
                             }
                             units={units}
-                            isHome={globalIdx === 0}
+                            isHome={Boolean(cities.length) && city.id === cities[0].id}
                             isSelected={isSelected}
                             compact={cities.length >= 4}
                             onSelect={handleSelectCity}
@@ -1854,6 +1857,7 @@ function DashboardShell(props: DashboardShellProps) {
       {ambientVisible ? (
         <AmbientScreen
           clock={homeClock}
+          cityId={homeCity ? homeCity.id : ''}
           cityName={homeCity ? homeCity.name : ''}
           weather={homeWeather}
           units={units}

@@ -117,6 +117,7 @@ export interface HourlyForecast {
   weatherCode: number;
   precipProb: number;
   isDay: boolean;
+  gustKmh?: number;
 }
 
 export interface DailyForecast {
@@ -130,6 +131,7 @@ export interface DailyForecast {
 }
 
 export interface CityWeather {
+  pollen?: { [kind: string]: number };
   cityId: string;
   utcOffsetSeconds: number;
   tempC: number;

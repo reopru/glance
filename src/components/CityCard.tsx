@@ -1,3 +1,5 @@
+import { formatOfficial, useOfficialAlerts } from '../utils/official';
+import { formatHourlyLabel } from '../utils/time';
 import type { CityConfig, CityWeather, TempUnit } from '../types';
 import type { CityClockInfo } from '../utils/time';
 import { formatHourOffset } from '../utils/time';
@@ -8,6 +10,7 @@ import {
   formatWind,
 } from '../utils/weather';
 import { WeatherIcon } from './WeatherIcon';
+import { getHazards } from '../utils/local';
 
 interface CityCardProps {
   city: CityConfig;
@@ -80,6 +83,12 @@ export function CityCard(props: CityCardProps) {
   var aqiVal = weather && typeof weather.usAqi === 'number' ? weather.usAqi : null;
   var aqiDesc = aqiVal !== null ? describeAQI(aqiVal) : null;
 
+  var hazards = getHazards(weather);
+  var official = useOfficialAlerts(city.id);
+  // Cities in Bulgaria share the home clock, so the space goes to warnings or hours
+  var isLocal = city.timezone === 'Europe/Sofia';
+  var nextHours = weather && weather.hourly ? weather.hourly.slice(0, 6) : [];
+
   var cardClass = 'city-card';
   if (props.isSelected) {
     cardClass += ' city-card-selected';
@@ -114,8 +123,14 @@ export function CityCard(props: CityCardProps) {
           </div>
         </div>
         <div class="city-card-badges">
+          {!isLocal && hazards.length ? (
+            <span class="badge badge-alert">
+              {hazards[0].short}
+              {hazards.length > 1 ? ' +' + (hazards.length - 1) : ''}
+            </span>
+          ) : null}
           {dayBadge ? <span class="badge badge-day">{dayBadge}</span> : null}
-          {offsetLabel ? (
+          {offsetLabel && !(isLocal && !props.isHome) ? (
             <span class={props.isHome ? 'badge badge-home' : 'badge'}>
               {offsetLabel}
             </span>
@@ -124,6 +139,36 @@ export function CityCard(props: CityCardProps) {
       </div>
 
       <div class="city-card-body">
+        {isLocal ? (
+          <div class="city-card-local">
+            {hazards.length || official.length ? (
+              <div class="city-alerts">
+                {official.map(function (alert) {
+                  return (
+                    <span key={alert.level + alert.kind} class={'badge official-' + alert.level}>
+                      {formatOfficial([alert])}
+                    </span>
+                  );
+                })}
+                {hazards.map(function (hazard) {
+                  return <span key={hazard.short} class="badge badge-alert">{hazard.short}</span>;
+                })}
+              </div>
+            ) : (
+              <div class="city-hours">
+                {nextHours.map(function (hour) {
+                  return (
+                    <div key={hour.time} class="city-hour">
+                      <span class="city-hour-label">{formatHourlyLabel(hour.time, '24h')}</span>
+                      <WeatherIcon kind={describeWMO(hour.weatherCode).kind} isDay={hour.isDay} size={18} />
+                      <span class="city-hour-temp">{formatTemp(hour.tempC, units)}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        ) : (
         <div class="city-card-time-block">
           <div class="city-card-clock">
             <span class="city-clock-digits">
@@ -133,6 +178,7 @@ export function CityCard(props: CityCardProps) {
           </div>
           <div class="city-card-date">{clock.shortDate}</div>
         </div>
+        )}
 
         <div class="city-card-weather">
           {weather && desc ? (
