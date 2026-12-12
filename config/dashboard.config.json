@@ -9,10 +9,18 @@
     "stocks": false,
     "calendar": false,
     "world": false,
-    "news": false,
+    "news": true,
     "photos": false
   },
-  "carousel": { "autoRotate": false },
+  "carousel": {
+    "autoRotate": true,
+    "intervalSeconds": 30,
+    "manualPauseSeconds": 60,
+    "schedule": [
+      { "slide": "weather", "seconds": 30 },
+      { "slide": "news", "seconds": 30 }
+    ]
+  },
   "cities": [
     {
       "id": "sofia",
