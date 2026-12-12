@@ -1,6 +1,7 @@
 import { render } from 'preact';
 import { App } from './App';
 import './styles/global.css';
+import './styles/custom.css';
 
 var root = document.getElementById('app');
 if (root) {
