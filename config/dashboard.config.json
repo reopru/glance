@@ -8,7 +8,7 @@
     "weather": true,
     "stocks": false,
     "calendar": false,
-    "world": true,
+    "world": false,
     "news": false,
     "photos": false
   },
@@ -20,6 +20,22 @@
       "region": "BG",
       "lat": 42.6977,
       "lon": 23.3219,
+      "timezone": "Europe/Sofia"
+    },
+    {
+      "id": "stara-zagora",
+      "name": "Stara Zagora",
+      "region": "BG",
+      "lat": 42.4321,
+      "lon": 25.6426,
+      "timezone": "Europe/Sofia"
+    },
+    {
+      "id": "silistra",
+      "name": "Silistra",
+      "region": "BG",
+      "lat": 44.1171,
+      "lon": 27.2606,
       "timezone": "Europe/Sofia"
     }
   ]
