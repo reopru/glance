@@ -16,24 +16,24 @@
   "cities": [
     {
       "id": "sofia",
-      "name": "Sofia",
-      "region": "BG",
+      "name": "София",
+      "region": "БГ",
       "lat": 42.6977,
       "lon": 23.3219,
       "timezone": "Europe/Sofia"
     },
     {
       "id": "stara-zagora",
-      "name": "Stara Zagora",
-      "region": "BG",
+      "name": "Стара Загора",
+      "region": "БГ",
       "lat": 42.4321,
       "lon": 25.6426,
       "timezone": "Europe/Sofia"
     },
     {
       "id": "silistra",
-      "name": "Silistra",
-      "region": "BG",
+      "name": "Силистра",
+      "region": "БГ",
       "lat": 44.1171,
       "lon": 27.2606,
       "timezone": "Europe/Sofia"
