@@ -1,3 +1,4 @@
+import { keepScreenOn } from './utils/wakeLock';
 import { render } from 'preact';
 import { App } from './App';
 import './styles/global.css';
@@ -33,3 +34,5 @@ if ('serviceWorker' in navigator) {
     });
   }
 }
+
+keepScreenOn();

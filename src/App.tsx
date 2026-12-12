@@ -926,6 +926,10 @@ function DashboardShell(props: DashboardShellProps) {
   var enabledSlides = resolveEnabledSlides(
     data && data.config ? data.config.slides : undefined
   );
+  // Tablets set to another main city show weather only, without news
+  if (cities.length && configCities.length && cities[0].id !== configCities[0].id) {
+    delete enabledSlides[NEWS_SLIDE];
+  }
   var enabledSlideList: number[] = [];
   for (var es = 0; es < TOTAL_SLIDES; es++) {
     if (enabledSlides[es]) {
