@@ -1225,6 +1225,8 @@ function DashboardShell(props: DashboardShellProps) {
 
   // Tapping the selected card again returns to the home city
   function handleSelectCity(cityId: string) {
+    // Tablets set to another main city keep it: the bottom cards are view only
+    if (cities.length && configCities.length && cities[0].id !== configCities[0].id) return;
     var isSelected = Boolean(activeCity && activeCity.id === cityId);
     setSelectedCityId(isSelected && cities.length ? cities[0].id : cityId);
   }
