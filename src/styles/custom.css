@@ -219,3 +219,19 @@
   display: block;
   margin-left: 0;
 }
+
+/* Four feeds: a 2 x 2 grid instead of four narrow columns */
+#app .news-grid-four {
+  flex-wrap: wrap;
+}
+
+#app .news-grid-four .news-card {
+  width: calc(50% - 12px) !important;
+  height: calc(50% - 6px);
+  margin-bottom: 12px;
+  padding-top: 12px;
+}
+
+#app .news-grid-four .news-item {
+  padding: 7px 0;
+}

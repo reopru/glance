@@ -268,7 +268,7 @@ export function NewsDashboard(props: NewsDashboardProps) {
             <div class="news-setup-hint">{loadError ? 'Няма връзка · ' + loadError : 'Зареждане…'}</div>
           </div>
         ) : (
-          <div class="news-grid">
+          <div class={feeds.length === 4 ? 'news-grid news-grid-four' : 'news-grid'}>
             {feeds.map(function (feed, feedIdx) {
               var accent = FEED_ACCENTS[feedIdx % FEED_ACCENTS.length];
               return (
