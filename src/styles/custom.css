@@ -29,3 +29,13 @@
 #app .theme-twilight .news-backdrop {
   display: none;
 }
+
+/* The popup stays dark in every theme, so its text must stay light.
+   Solid background so headlines do not show through. */
+#app .news-slide .news-popover {
+  --text-primary: rgba(255, 255, 255, 0.97);
+  --text-secondary: rgba(226, 236, 252, 0.84);
+  --text-muted: rgba(186, 206, 234, 0.66);
+  color: var(--text-primary);
+  background-color: #121e36;
+}
