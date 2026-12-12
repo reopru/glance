@@ -279,6 +279,8 @@ export function HeroSpotlight(props: HeroSpotlightProps) {
             </span>
           </div>
 
+          <div class="hero-date">{clock.longDate}</div>
+
           <div class="hero-clock-row">
             <span class="hero-clock-digits">{clock.hoursDisplay}</span>
             <span class="hero-clock-colon">:</span>
@@ -286,7 +288,6 @@ export function HeroSpotlight(props: HeroSpotlightProps) {
             {clock.ampm ? <span class="hero-clock-ampm">{clock.ampm}</span> : null}
           </div>
 
-          <div class="hero-date">{clock.longDate}</div>
           <div class="hero-local">
             <div>{nextDayOff}</div>
             {nameDay ? <div>{nameDay}</div> : null}

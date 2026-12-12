@@ -235,3 +235,77 @@
 #app .news-grid-four .news-item {
   padding: 7px 0;
 }
+
+/* More air in the header; the forecast band below gives up the height */
+#app .weather-slide .hero-date {
+  margin-top: 8px;
+}
+
+#app .hero-local {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 23px;
+}
+
+#app .weather-slide .hero-top {
+  margin-bottom: 20px;
+}
+
+/* Compact 5-day forecast and air cards */
+#app .insights-card {
+  padding: 9px 18px 9px 18px;
+}
+
+#app .insights-header {
+  margin-bottom: 5px;
+}
+
+#app .daily-day {
+  font-size: 15px;
+  line-height: 18px;
+}
+
+#app .daily-icon-wrap {
+  margin: 2px 0 1px 0;
+  height: 24px;
+}
+
+#app .daily-precip {
+  min-height: 14px;
+  line-height: 14px;
+  margin-bottom: 3px;
+}
+
+#app .daily-bar-track {
+  margin-bottom: 4px;
+}
+
+#app .atmos-metrics {
+  margin-bottom: 6px;
+}
+
+#app .atmos-metric-label {
+  margin-bottom: 0;
+}
+
+#app .atmos-metric-num {
+  font-size: 28px;
+}
+
+#app .atmos-metric-divider {
+  height: 36px;
+}
+
+#app .daylight-block {
+  padding-top: 6px;
+}
+
+#app .daylight-item-label {
+  margin-bottom: 0;
+}
+
+/* Date sits above the clock, so the clock lines up with the big temperature */
+#app .weather-slide .hero-date {
+  margin-top: 0;
+  margin-bottom: 8px;
+}
