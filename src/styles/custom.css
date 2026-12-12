@@ -4,3 +4,28 @@
 #app .hero-temp {
   font-weight: 400;
 }
+
+/* News screen follows the same day / twilight / night theme as Weather.
+   Night keeps the original dark look. */
+#app .theme-day .news-slide {
+  --text-primary: rgba(12, 24, 46, 0.95);
+  --text-secondary: rgba(20, 38, 68, 0.86);
+  --text-muted: rgba(36, 58, 92, 0.78);
+  --surface-card: rgba(255, 255, 255, 0.42);
+  --divider-line: rgba(15, 38, 74, 0.12);
+  --card-shadow: rgba(18, 54, 102, 0.07);
+  background: linear-gradient(180deg, #5b9fe8 0%, #8fc2f2 50%, #d8ebfb 100%);
+}
+
+#app .theme-twilight .news-slide {
+  --text-muted: rgba(255, 240, 232, 0.74);
+  --surface-card: rgba(38, 30, 64, 0.42);
+  --divider-line: rgba(255, 236, 224, 0.18);
+  --card-shadow: rgba(14, 10, 28, 0.12);
+  background: linear-gradient(180deg, #2b2a55 0%, #6b466f 55%, #b96f5c 100%);
+}
+
+#app .theme-day .news-backdrop,
+#app .theme-twilight .news-backdrop {
+  display: none;
+}

@@ -1196,6 +1196,8 @@ function DashboardShell(props: DashboardShellProps) {
       toHex2(currentSky.top[0]) +
       toHex2(currentSky.top[1]) +
       toHex2(currentSky.top[2]);
+  } else if (activeSlide === NEWS_SLIDE && themeMode !== 'night') {
+    topThemeColor = themeMode === 'day' ? '#5b9fe8' : '#2b2a55';
   } else if (activeSlide === PHOTOS_SLIDE) {
     topThemeColor = '#060911';
   } else if (activeSlide === 3) {
@@ -1343,7 +1345,7 @@ function DashboardShell(props: DashboardShellProps) {
   var activePos = enabledSlideList.indexOf(activeSlide);
   if (activePos < 0) activePos = 0;
   var trackOffsetPx = -(activePos * viewportHeight);
-  var isLightRail = activeSlide === 0 && themeMode === 'day';
+  var isLightRail = (activeSlide === 0 || activeSlide === NEWS_SLIDE) && themeMode === 'day';
   var isMultiCityGrid = cities.length > 4;
   var cityRows: CityConfig[][] = [];
   for (var cr = 0; cr < cities.length; cr += 4) {
@@ -1547,7 +1549,7 @@ function DashboardShell(props: DashboardShellProps) {
         ) : null}
         {/* Slide 4: Headlines (configurable RSS feeds) */}
         {enabledSlides[NEWS_SLIDE] ? (
-        <section class="carousel-slide" aria-hidden={activeSlide !== NEWS_SLIDE}>
+        <section class={'carousel-slide theme-' + themeMode} aria-hidden={activeSlide !== NEWS_SLIDE}>
           <NewsDashboard
             isActive={activeSlide === NEWS_SLIDE && !ambientVisible}
             preload={preloadReady && !ambientVisible}
