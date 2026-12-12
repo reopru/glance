@@ -36,19 +36,19 @@ export function formatHourMinute(h: number, m: number, timeFormat: TimeFormat): 
 export function formatTimeAgo(timeMs: number, nowMs: number, verbose?: boolean): string {
   var diffMin = Math.max(0, Math.round((nowMs - timeMs) / 60000));
   if (verbose) {
-    if (diffMin < 1) return 'Just now';
-    if (diffMin < 60) return String(diffMin) + 'm ago';
+    if (diffMin < 1) return 'Току-що';
+    if (diffMin < 60) return 'преди ' + String(diffMin) + ' мин';
     var hrsV = Math.floor(diffMin / 60);
     var minsV = diffMin % 60;
     if (hrsV < 24) {
-      return minsV > 0 ? String(hrsV) + 'h ' + String(minsV) + 'm ago' : String(hrsV) + 'h ago';
+      return 'преди ' + String(hrsV) + ' ч' + (minsV > 0 ? ' ' + String(minsV) + ' мин' : '');
     }
-    return String(Math.floor(hrsV / 24)) + 'd ago';
+    return 'преди ' + String(Math.floor(hrsV / 24)) + ' д';
   }
-  if (diffMin < 60) return String(Math.max(1, diffMin)) + 'm ago';
+  if (diffMin < 60) return 'преди ' + String(Math.max(1, diffMin)) + ' мин';
   var hrs = Math.floor(diffMin / 60);
-  if (hrs < 24) return String(hrs) + 'h ago';
-  return String(Math.floor(hrs / 24)) + 'd ago';
+  if (hrs < 24) return 'преди ' + String(hrs) + ' ч';
+  return 'преди ' + String(Math.floor(hrs / 24)) + ' д';
 }
 
 /**
